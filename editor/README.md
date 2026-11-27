@@ -1,10 +1,12 @@
 # Embargo Clock
 
-![Package logo](https://github.com/Rahulchaube1/blyx-embargo-clock/raw/v0.1.1/editor/icon.png)
+![Rhinoceros hornbill](https://github.com/Rahulchaube1/blyx-embargo-clock/raw/v0.1.2/editor/icon.png)
 
 Release an embargoed story only after its scheduled timestamp and support postponement.
 
-Publishing and collaboration · framework · 0.1.1
+Publishing and collaboration · framework · 0.1.2
+
+Framework bird: Rhinoceros hornbill.
 
 ## Drive the workflow
 
@@ -37,11 +39,11 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo embargo_clock@0.1.1
+nest demo embargo_clock@0.1.2
 blyxc native-run embargo_clock-demo/main.blyx
 ```
 
-Install with `nest add embargo_clock@0.1.1` and import `vendor::embargo_clock::embargo_clock`.
+Install with `nest add embargo_clock@0.1.2` and import `vendor::embargo_clock::embargo_clock`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
 

@@ -2,7 +2,7 @@
   "name": "blyx-embargo-clock",
   "displayName": "Embargo Clock for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Release an embargoed story only after its scheduled timestamp and support postponement.",
   "license": "MIT",
   "engines": {

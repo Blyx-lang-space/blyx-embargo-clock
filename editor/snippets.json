@@ -1,0 +1,27 @@
+{
+  "embargo_clock_start": {
+    "prefix": "embargo_clock_start",
+    "body": "embargo_clock_start()",
+    "description": "Embargo Clock \u00b7 Release an embargoed story only after its scheduled timestamp and support postponement."
+  },
+  "embargo_clock_step": {
+    "prefix": "embargo_clock_step",
+    "body": "embargo_clock_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Embargo Clock \u00b7 Release an embargoed story only after its scheduled timestamp and support postponement."
+  },
+  "embargo_clock_command": {
+    "prefix": "embargo_clock_command",
+    "body": "embargo_clock_command(${1:snapshot})",
+    "description": "Embargo Clock \u00b7 Release an embargoed story only after its scheduled timestamp and support postponement."
+  },
+  "embargo_clock_replay": {
+    "prefix": "embargo_clock_replay",
+    "body": "embargo_clock_replay(${1:events}, ${2:values})",
+    "description": "Embargo Clock \u00b7 Release an embargoed story only after its scheduled timestamp and support postponement."
+  },
+  "Import embargo_clock": {
+    "prefix": "use_embargo_clock",
+    "body": "use vendor::embargo_clock::embargo_clock;",
+    "description": "Import the installed Embargo Clock module"
+  }
+}

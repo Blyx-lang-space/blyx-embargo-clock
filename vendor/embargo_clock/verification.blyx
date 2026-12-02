@@ -1,0 +1,53 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use embargo_clock;
+
+pub fn embargo_clock_verify_install() -> i64 {
+    let mut state = embargo_clock_start();
+    state = embargo_clock_step(state, "schedule", 60.0);
+    if (embargo_clock_command(state)) != "store_deadline" { return 1; }
+    state = embargo_clock_step(state, "tick", 55.0);
+    if (embargo_clock_command(state)) != "wait" { return 2; }
+    state = embargo_clock_step(state, "postpone", 80.0);
+    if (embargo_clock_command(state)) != "replace_deadline" { return 3; }
+    state = embargo_clock_step(state, "tick", 80.0);
+    if (embargo_clock_command(state)) != "release" { return 4; }
+    if (len(embargo_clock_step([], "bad", 0.0))) != 0 { return 5; }
+    if (embargo_clock_command(embargo_clock_step(embargo_clock_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(embargo_clock_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "schedule");
+    events = args_push(events, "tick");
+    events = args_push(events, "postpone");
+    events = args_push(events, "tick");
+    if (embargo_clock_command(embargo_clock_replay(events, [60, 55, 80, 80]))) != "release" { return 8; }
+    let branch_0 = embargo_clock_step([0, 0, 0], "schedule", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && embargo_clock_command(branch_0) == "store_deadline") != true { return 9; }
+    let branch_1 = embargo_clock_step([1, 0, 0], "postpone", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && embargo_clock_command(branch_1) == "replace_deadline") != true { return 10; }
+    let branch_2 = embargo_clock_step([1, 1, 0], "tick", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && embargo_clock_command(branch_2) == "wait") != true { return 11; }
+    let branch_3 = embargo_clock_step([1, 0, 0], "tick", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && embargo_clock_command(branch_3) == "release") != true { return 12; }
+    let branch_4 = embargo_clock_step([1, 0, 0], "withdraw", 0.0);
+    if (at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && embargo_clock_command(branch_4) == "discard") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn embargo_clock_check_name(code: i64) -> str {
+    if code == 1 { return "schedule 60.0: store_deadline"; }
+    if code == 2 { return "tick 55.0: wait"; }
+    if code == 3 { return "postpone 80.0: replace_deadline"; }
+    if code == 4 { return "tick 80.0: release"; }
+    if code == 5 { return "len(embargo_clock_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "embargo_clock_command(embargo_clock_step(embargo_clock_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(embargo_clock_replay(args_new(), [1]))"; }
+    if code == 8 { return "embargo_clock_command(embargo_clock_replay(events, [60, 55, 80, 80]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && embargo_clock_command(branch_0) == \"store_deadline\""; }
+    if code == 10 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && embargo_clock_command(branch_1) == \"replace_deadline\""; }
+    if code == 11 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && embargo_clock_command(branch_2) == \"wait\""; }
+    if code == 12 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && embargo_clock_command(branch_3) == \"release\""; }
+    if code == 13 { return "at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && embargo_clock_command(branch_4) == \"discard\""; }
+    ""
+}

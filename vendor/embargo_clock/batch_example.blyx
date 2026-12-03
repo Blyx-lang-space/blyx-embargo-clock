@@ -1,0 +1,13 @@
+use std::cli;
+use embargo_clock;
+use batch;
+
+fn main() {
+    let first = embargo_clock_replay_chunk(embargo_clock_start(), args_push(args_push(args_new(), "schedule"), "unrecognized"), [60.0, 0]);
+    let checkpoint = embargo_clock_resume(first);
+    let tail = embargo_clock_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "tick"), "postpone"), "tick"), [55.0, 80.0, 80.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(embargo_clock_command(checkpoint));
+    println!(embargo_clock_command(embargo_clock_resume(tail)));
+}
